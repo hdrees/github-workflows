@@ -1,0 +1,15 @@
+name: Self Test
+
+# Runs the reusable workflows of this repository against itself.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    uses: ./.github/workflows/secret-scan.yml
