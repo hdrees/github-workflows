@@ -29,6 +29,19 @@ jobs:
     uses: hdrees/github-workflows/.github/workflows/secret-scan.yml@v1
 ```
 
+Läuft auf `ubuntu-24.04`. Ein anderer Runner, etwa ein Self-hosted Runner, der keine Actions-Minuten
+kostet, über den Input `runs-on` (Labels als JSON):
+
+```yaml
+jobs:
+  secret-scan:
+    uses: hdrees/github-workflows/.github/workflows/secret-scan.yml@v1
+    with:
+      runs-on: '["self-hosted", "platformio"]'
+```
+
+Der Runner braucht `curl`, `sha256sum` und `tar`.
+
 ## Versionen
 
 - `v1` zeigt immer auf den neuesten kompatiblen Stand. Nach einer Änderung den Tag verschieben:
